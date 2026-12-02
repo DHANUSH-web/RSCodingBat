@@ -381,3 +381,10 @@ fn test_not_alone() {
     assert_eq!(not_alone(&mut[1, 2, 3, 2, 5, 2], 2), &[1, 3, 3, 5, 5, 2]);
     assert_eq!(not_alone(&mut[3, 4], 3), &[3, 4]);
 }
+
+#[test]
+fn test_zero_front() {
+    assert_eq!(zero_front(&mut[1, 0, 0, 1]), &[0, 0, 1, 1]);
+    assert_eq!(zero_front(&mut[1, 0, 1, 1, 0]), &[0, 0, 1, 1, 1]);
+    assert_eq!(zero_front(&mut[1, 0]), &[0, 1]);
+}

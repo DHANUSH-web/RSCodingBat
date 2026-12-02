@@ -566,3 +566,17 @@ pub fn not_alone(nums: &mut[i32], val: i32) -> &[i32] {
 
     nums
 }
+
+pub fn zero_front(nums: &mut[i32]) -> &[i32] {
+    let mut idx: usize = 0;
+
+    for i in 0..nums.len() {
+        if nums[i] == 0 {
+            nums[i] = nums[idx];
+            nums[idx] = 0;
+            idx += 1;
+        }
+    }
+
+    nums
+}
