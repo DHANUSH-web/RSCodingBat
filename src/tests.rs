@@ -388,3 +388,10 @@ fn test_zero_front() {
     assert_eq!(zero_front(&mut[1, 0, 1, 1, 0]), &[0, 0, 1, 1, 1]);
     assert_eq!(zero_front(&mut[1, 0]), &[0, 1]);
 }
+
+#[test]
+fn test_without_ten() {
+    assert_eq!(without_ten(&mut[1, 10, 10, 2]), &[1, 2, 0, 0]);
+    assert_eq!(without_ten(&mut[10, 2, 10]), &[2, 0, 0]);
+    assert_eq!(without_ten(&mut[1, 99, 10]), &[1, 99, 0]);
+}

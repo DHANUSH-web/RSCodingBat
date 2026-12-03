@@ -580,3 +580,20 @@ pub fn zero_front(nums: &mut[i32]) -> &[i32] {
 
     nums
 }
+
+pub fn without_ten(nums: &mut[i32]) -> &[i32] {
+    let mut n: usize = 0;
+
+    for i in 0..nums.len() {
+        if nums[i] != 10 {
+            nums[n] = nums[i];
+            n += 1;
+        }
+
+        if i >= n {
+            nums[i] = 0;
+        }
+    }
+
+    nums
+}
